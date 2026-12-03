@@ -26,12 +26,25 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {% assign online_giving = site.giving | where: "slug", "online" | first %}
     <header class="site-header">
       <div class="site-header__inner page-width">
         <a class="site-header__brand" href="{{ '/' | relative_url }}" aria-label="Thunder Family Foundation home">
           <img src="{{ '/assets/thunder-family-logo.svg' | relative_url }}" alt="" width="940" height="260">
         </a>
-        <a class="button button--header" href="{{ site.data.organization.donation_url | default: '#donation-info' | escape }}">Donate</a>
+        <givebutter-button
+          class="button--header"
+          campaign="{{ online_giving.givebutter_campaign_code | escape }}"
+          label="{{ online_giving.header_button_label | escape }}"
+          background-color="{{ online_giving.button_background_color | escape }}"
+          label-color="{{ online_giving.button_label_color | escape }}"
+          border-color="{{ online_giving.button_border_color | escape }}"
+          border-width="{{ online_giving.button_border_width }}"
+          border-radius="{{ online_giving.button_border_radius }}"
+          drop-shadow="{{ online_giving.button_drop_shadow }}"
+          icon="{{ online_giving.button_icon | escape }}"
+          type="{{ online_giving.button_type | escape }}"
+        ></givebutter-button>
       </div>
     </header>
     <main id="main">

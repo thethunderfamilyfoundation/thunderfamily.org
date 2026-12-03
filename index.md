@@ -7,7 +7,7 @@ description: The Thunder Family Foundation raises funds to support Manual Middle
 {% assign hero = site.sections | where: "slug", "hero" | first %}
 {% assign mission = site.sections | where: "slug", "mission" | first %}
 {% assign fundraiser = site.fundraisers | first %}
-{% assign donation_url = site.data.organization.donation_url | default: "#donation-info" %}
+{% assign online_giving = site.giving | where: "slug", "online" | first %}
 {% assign fundraiser_ready = false %}
 {% if fundraiser.enabled and fundraiser.event_id and fundraiser.event_id != "" and fundraiser.title and fundraiser.title != "" %}
   {% if fundraiser.placeholder or fundraiser.cta_url and fundraiser.cta_url != "" %}
@@ -20,7 +20,7 @@ description: The Thunder Family Foundation raises funds to support Manual Middle
     <h1 id="hero-title">{{ hero.title | escape }}</h1>
     <div class="prose hero__intro">{{ hero.content | markdownify }}</div>
     <div class="hero__actions">
-      <a class="button" href="{{ donation_url | escape }}">Donate to support Manual</a>
+      <a class="button" href="#donation-info">{{ online_giving.how_to_donate_label | escape }}</a>
       {% if fundraiser_ready %}
         <a class="text-link" href="#fundraiser-info" data-fundraiser-trigger>Upcoming fundraiser <span aria-hidden="true">↗</span></a>
       {% endif %}
@@ -67,11 +67,20 @@ description: The Thunder Family Foundation raises funds to support Manual Middle
           <h3>{{ method.title | escape }}</h3>
           <p class="giving-card__description">{{ method.description | escape }}</p>
           <div class="prose">{{ method.content | markdownify }}</div>
-          {% if method.slug == "online" and site.data.organization.donation_url and site.data.organization.donation_url != "" %}
-            <a class="button button--small" href="{{ donation_url | escape }}">{{ method.link_label | default: "Donate now" | escape }}</a>
-          {% elsif method.slug == "online" %}
-            <p class="giving-card__notice">Online donation link coming soon.</p>
-            <button class="button button--small" type="button" disabled>Donate now</button>
+          {% if method.slug == "online" %}
+            <givebutter-button
+              class="button--small"
+              campaign="{{ online_giving.givebutter_campaign_code | escape }}"
+              label="{{ method.link_label | default: 'Donate now' | escape }}"
+              background-color="{{ online_giving.button_background_color | escape }}"
+              label-color="{{ online_giving.button_label_color | escape }}"
+              border-color="{{ online_giving.button_border_color | escape }}"
+              border-width="{{ online_giving.button_border_width }}"
+              border-radius="{{ online_giving.button_border_radius }}"
+              drop-shadow="{{ online_giving.button_drop_shadow }}"
+              icon="{{ online_giving.button_icon | escape }}"
+              type="{{ online_giving.button_type | escape }}"
+            ></givebutter-button>
           {% elsif method.slug == "other" %}
             {% if site.data.organization.contact_email and site.data.organization.contact_email != "" %}
               <a class="text-link" href="mailto:{{ site.data.organization.contact_email | escape }}">{{ method.link_label | default: "Contact us" | escape }}</a>

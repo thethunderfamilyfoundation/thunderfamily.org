@@ -74,7 +74,6 @@ The supplied original student/community photo is already saved at `assets/manual
 Edit `_data/organization.yml`:
 
 ```yaml
-donation_url: "https://your-approved-donation-provider.example/"
 contact_email: "hello@example.org"
 ein: "XX-XXXXXXX"
 footer_links:
@@ -84,7 +83,7 @@ footer_links:
     url: "https://example.org/financial-information"
 ```
 
-Replace these examples only with confirmed information. Until a donation URL is supplied, the header and hero buttons lead to a coming-soon notice, and the online donation button is disabled. A missing contact email or EIN is labeled as coming soon; footer links without a destination are omitted. Use a secure, confirmed external donation destination. The site does not collect or process payments.
+Replace these examples only with confirmed information. A missing contact email or EIN is labeled as coming soon; footer links without a destination are omitted. The site does not collect or process payments.
 
 Edit the `board_members` list in the same file to update the names shown in the footer.
 
@@ -104,7 +103,7 @@ enabled: true
 Add or edit the explanatory paragraph here.
 ```
 
-The online-giving card uses `donation_url` from `_data/organization.yml`. The matching-gifts card links to the configured contact email when present. Edit `_giving/check.md` to update the check drop-off and mailing instructions. The 501(c)(3) status and tax-deductibility note are shown with the giving methods.
+The Givebutter campaign code, button labels, and button styling are editable in the front matter of `_giving/online.md`. The online-giving card opens the campaign's Givebutter modal. Set the campaign's post-donation redirect in Givebutter to the deployed site's `/thank-you/` page; edit `thank-you.md` to change its message. The matching-gifts card links to the configured contact email when present. Edit `_giving/check.md` to update the check drop-off and mailing instructions. The 501(c)(3) status and tax-deductibility note are shown with the giving methods.
 
 ### Fundraiser: edit, preview, and disable
 
@@ -148,7 +147,7 @@ Manrope is self-hosted as WOFF2, served with `font-display: swap`; its SIL Open 
 
 Before launch, confirm and configure:
 
-- The approved online donation URL.
+- The Givebutter campaign's post-donation redirect to the deployed `/thank-you/` page.
 - Any approved privacy/financial-information links.
 - The original, approved student/community photo, its dimensions, and alt text if a hero image is desired.
 - The canonical site URL, repository `baseurl` or custom domain, and GitHub Pages settings.
