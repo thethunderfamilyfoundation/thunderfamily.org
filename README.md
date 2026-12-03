@@ -103,7 +103,7 @@ enabled: true
 Add or edit the explanatory paragraph here.
 ```
 
-The Givebutter campaign code, button labels, and button styling are editable in the front matter of `_giving/online.md`. The online-giving card opens the campaign's Givebutter modal. Set the campaign's post-donation redirect in Givebutter to the deployed site's `/thank-you/` page; edit `thank-you.md` to change its message. The matching-gifts card links to the configured contact email when present. Edit `_giving/check.md` to update the check drop-off and mailing instructions. The 501(c)(3) status and tax-deductibility note are shown with the giving methods.
+The Givebutter campaign code, button labels, and button styling are editable in the front matter of `_giving/online.md`. The online-giving card opens the campaign's Givebutter modal. Set the campaign's post-donation redirect in Givebutter to the deployed site's `/thank-you/` page; edit `thank-you.md` to change its heading, message, and labels. The page uses the hero image from `_sections/hero.md`. The matching-gifts card links to the configured contact email when present. Edit `_giving/check.md` to update the check drop-off and mailing instructions. The 501(c)(3) status and tax-deductibility note are shown with the giving methods.
 
 ### Fundraiser: edit, preview, and disable
 

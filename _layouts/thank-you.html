@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign hero = site.sections | where: "slug", "hero" | first %}
+
+<section class="hero thank-you page-width">
+  <div class="hero__copy">
+    <p class="eyebrow eyebrow--light">{{ page.eyebrow | escape }}</p>
+    <div class="prose thank-you__copy">{{ content }}</div>
+    <div class="hero__actions">
+      <a class="button" href="{{ '/' | relative_url }}">{{ page.home_link_label | escape }}</a>
+    </div>
+  </div>
+  {% if hero.image and hero.image != "" and hero.image_alt and hero.image_alt != "" %}
+    <figure class="hero__media">
+      <img
+        src="{{ hero.image | relative_url }}"
+        {% if hero.image_640 and hero.image_640 != "" and hero.image_1200 and hero.image_1200 != "" %}
+          srcset="{{ hero.image_640 | relative_url }} 640w, {{ hero.image_1200 | relative_url }} 1200w, {{ hero.image | relative_url }} {{ hero.image_width | default: 2048 }}w"
+        {% endif %}
+        alt="{{ hero.image_alt | escape }}"
+        width="{{ hero.image_width | default: 1200 }}"
+        height="{{ hero.image_height | default: 800 }}"
+        sizes="(min-width: 48rem) 48vw, 100vw">
+    </figure>
+  {% endif %}
+</section>
