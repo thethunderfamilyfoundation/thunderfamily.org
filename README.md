@@ -1,6 +1,6 @@
 # The Thunder Family Foundation
 
-A small, responsive Jekyll website for the Thunder Family Foundation and Manual Middle School. Page copy and fundraiser details live in Markdown; shared organization settings live in one YAML file. There is no CMS, JavaScript build step, analytics, or payment processing.
+A small, responsive Jekyll website for the Thunder Family Foundation and Manual Middle School. Page copy and fundraiser details live in Markdown; shared organization settings live in one YAML file. There is no CMS or JavaScript build step. The shared layout loads Givebutter's widget script asynchronously on every page.
 
 ## Project structure
 
