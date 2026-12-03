@@ -4,7 +4,7 @@ description: Make a gift securely through Givebutter.
 link_label: Donate now
 how_to_donate_label: How do I donate?
 header_button_label: Donate
-givebutter_campaign_code: HWSHQD
+givebutter_campaign_code: H2SHQD
 button_background_color: "#082d70"
 button_label_color: "#ffffff"
 button_border_color: "#082d70"
